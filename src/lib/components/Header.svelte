@@ -28,9 +28,9 @@
 		</button>
 
 		<nav id="site-nav" class="nav" class:open aria-label="Primary">
-			<a href="#platform" onclick={close}>Platform</a>
-			<a href="#hops" onclick={close}>Hops</a>
-			<a href="#ecosystem" onclick={close}>Ecosystem</a>
+			<a href="/#platform" onclick={close}>Platform</a>
+			<a href="/#hops" onclick={close}>Hops</a>
+			<a href="/#ecosystem" onclick={close}>Ecosystem</a>
 			<a href={GITHUB_URL} rel="noopener noreferrer" onclick={close}>GitHub</a>
 			<a class="nav-cta" href={HOPS_URL} rel="noopener noreferrer" onclick={close}>Explore Hops</a>
 		</nav>

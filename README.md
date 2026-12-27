@@ -17,7 +17,7 @@ The dev server defaults to `http://localhost:5173`.
 
 ## Deployment
 
-Cloudflare custom domains are declared in `wrangler.jsonc` for `ops.com.ai` and `www.ops.com.ai`. Requests to `www` redirect to the apex host.
+Cloudflare custom domains are declared in `wrangler.jsonc` for `ops.com.ai` and `www.ops.com.ai`. After the SvelteKit build, the Worker redirects `www` to the apex host before serving prerendered pages or static files.
 
 ```bash
 npm run deploy
