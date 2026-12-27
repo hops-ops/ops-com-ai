@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ops-com-ai
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/hops-ops/ops-com-ai.git
+    targetRevision: {{ required "Source revision required" .Values.revision | quote }}
+    path: .gitops/deploy
+    helm:
+      parameters:
+        - name: image.tag
+          value: {{ required "Image tag required" .Values.imageTag | quote }}
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ops-com-ai
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true
+    syncOptions:
+      - CreateNamespace=true

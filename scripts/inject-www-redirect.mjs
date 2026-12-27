@@ -12,6 +12,11 @@ const injection = `${needle}
       }
     }`;
 
+// The static build for the Hops cluster has no worker; the gateway redirects www.
+if (process.env.DEPLOY_TARGET === 'static') {
+	process.exit(0);
+}
+
 const source = readFileSync(workerPath, 'utf8');
 
 if (source.includes(`redirectUrl.hostname === '${marker}'`)) {
