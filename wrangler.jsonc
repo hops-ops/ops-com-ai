@@ -1,0 +1,23 @@
+/**
+ * Cloudflare Workers config for https://ops.com.ai
+ * Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "ops-com-ai",
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"compatibility_date": "2025-04-05",
+	"compatibility_flags": ["nodejs_compat"],
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare",
+		"run_worker_first": true
+	},
+	"observability": {
+		"enabled": true
+	},
+	"routes": [
+		{ "pattern": "ops.com.ai", "custom_domain": true },
+		{ "pattern": "www.ops.com.ai", "custom_domain": true }
+	]
+}
