@@ -1,0 +1,38 @@
+{{- /* DNS points at the gateway through ExternalDNS, which holds the certificates. */}}
+{{- define "route" }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ .name }}
+spec:
+  parentRefs:
+    {{- range .listeners }}
+    - name: platform
+      namespace: istio-ingress
+      port: {{ . }}
+    {{- end }}
+  hostnames: {{ .hostnames | toJson }}
+{{- end }}
+{{- template "route" dict "name" "site" "listeners" (list 443) "hostnames" (list .Values.host) }}
+  rules:
+    - backendRefs:
+        - name: site
+          port: 80
+---
+{{- template "route" dict "name" "https" "listeners" (list 80) "hostnames" (list .Values.host) }}
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            statusCode: 301
+---
+{{- template "route" dict "name" "other-names" "listeners" (list 80 443) "hostnames" .Values.redirects }}
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            hostname: {{ .Values.host }}
+            port: 443
+            statusCode: 301

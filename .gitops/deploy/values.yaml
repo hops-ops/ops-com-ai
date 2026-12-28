@@ -1,0 +1,7 @@
+image:
+  repository: 855126226571.dkr.ecr.us-east-2.amazonaws.com/ops-com-ai
+  tag: ""
+host: ops.com.ai
+# Every path on these names goes to the front page of `host`.
+redirects:
+  - www.ops.com.ai
